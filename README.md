@@ -1,6 +1,6 @@
 # Fedora Linux 45 Performance & Gaming Optimization Guide
 
-> Complete guide for optimizing Fedora 44 and 45 for performance, gaming and everyday use | by winterofhell
+> Complete guide for optimizing Fedora 45 for performance, gaming and everyday use | by winterofhell
 
 ## Quick Navigation
 
@@ -16,8 +16,8 @@
 
 **Testing environment:**
 
-- **Period:** October 14, 2024 - October 20, 2026
-- **Distribution:** Fedora 44, Fedora 45 beta
+- **Period:** October 14, 2024 - December 6, 2026
+- **Distribution:** Fedora 45
 - **Extra testing:** NVIDIA and AMD GPU systems
 - These tweaks may work on other distros too, but i cant guarantee it. Always test everything yourself. About 80% of them work on Arch and NixOS (tested by myself) :)
 
@@ -51,20 +51,6 @@
 echo 'kernel.yama.ptrace_scope = 0' | sudo tee /etc/sysctl.d/10-ptrace.conf
 sudo sysctl --system
 ```
-
-**Upgrade from 44:**
-
-```bash
-sudo dnf upgrade --refresh
-# Check that every COPR you use already has a fedora-45 build
-dnf copr list
-# If some COPR has no F45 build yet, disable it for the upgrade:
-# sudo dnf copr disable owner/project
-sudo dnf system-upgrade download --releasever=45
-sudo dnf offline reboot
-```
-
-Nothing in this guide needs to be redone after the upgrade. Kernel params, sysctl files, udev rules and scx config carry over.
 
 -----
 
@@ -513,7 +499,7 @@ sudo dnf install portproton
 
 ### NTSync
 
-Mainline since kernel 6.14, Fedora 44/45 and CachyOS kernels have it. Check:
+Mainline since kernel 6.14, Fedora 45 and CachyOS kernels have it. Check:
 
 ```bash
 ls -l /dev/ntsync
@@ -720,7 +706,7 @@ sudo dnf install mesa-vulkan-drivers mesa-vulkan-drivers.i686
 sudo dnf install rocm-opencl rocm-smi
 ```
 
-> `mesa-vdpau-drivers` is gone: Mesa removed VDPAU in 25.3, Fedora 44+ doesn't ship it. Use VA-API.
+> `mesa-vdpau-drivers` is gone: Mesa removed VDPAU in 25.3, Fedora 45+ doesn't ship it. Use VA-API.
 
 ### Environment Tweaks
 
@@ -840,10 +826,10 @@ rx9070xt starting point: Performance Level: Manual, -60mV offset, memory clock l
 
 | GPU | Driver branch | Package |
 |---|---|---|
-| RTX 20/30/40/50, GTX 16 (Turing+) | 595+ (default on F44/F45, open kernel modules) | `akmod-nvidia` |
+| RTX 20/30/40/50, GTX 16 (Turing+) | 595+ (default on F45, open kernel modules) | `akmod-nvidia` |
 | GTX 750/900/10 (Maxwell, Pascal), Titan V | 580xx legacy | `akmod-nvidia-580xx` |
 
-NVIDIA 590+ dropped Maxwell, Pascal and Volta. These cards now only get quarterly security updates on the 580 legacy branch. If you upgraded a GTX 10 system to Fedora 44 and the driver stopped loading, this is why.
+NVIDIA 590+ dropped Maxwell, Pascal and Volta. These cards now only get quarterly security updates on the 580 legacy branch. If you upgraded a GTX 10 system to Fedora 45 and the driver stopped loading, this is why.
 
 ### Installation (RPM Fusion)
 
@@ -975,7 +961,7 @@ Then `sudo dracut --force` and reboot.
 
 ### GNOME Wayland
 
-Fedora 44 (GNOME 50) and 45 (GNOME 51): VRR is stable. Enable it in **Settings > Displays > Variable Refresh Rate**. The old gsettings command isn't needed anymore, and it **overwrites** other experimental features (like fractional scaling), so avoid it.
+Fedora 45 (GNOME 51): VRR is stable. Enable it in **Settings > Displays > Variable Refresh Rate**. The old gsettings command isn't needed anymore, and it **overwrites** other experimental features (like fractional scaling), so avoid it.
 
 ```bash
 gsettings set org.gnome.desktop.interface enable-animations false
@@ -1224,9 +1210,9 @@ Based on my testing:
 <details>
 <summary>Нажмите для просмотра русской версии</summary>
 
-# Гайд по оптимизации производительности и гейминга Fedora Linux 44 и 45
+# Гайд по оптимизации производительности и гейминга Fedora Linux 45
 
-> Полный гайд по оптимизации Fedora 44 и 45 для производительности, игр и повседневного использования | от winterofhell
+> Полный гайд по оптимизации Fedora 45 для производительности, игр и повседневного использования | от winterofhell
 
 ## Быстрая навигация
 
@@ -1242,8 +1228,8 @@ Based on my testing:
 
 **Тестовое окружение:**
 
-- **Период:** 14 октября 2024 - октябрь 2026
-- **Дистрибутив:** Fedora 44, добавлены заметки по Fedora 45
+- **Период:** 14 октября 2024 - декабрь 2026
+- **Дистрибутив:** Fedora 45
 - **Доп. тесты:** системы с NVIDIA и AMD
 - Твики могут работать и на других дистрибутивах, но гарантий нет. Всё проверяйте сами. Примерно 90% работают на Arch и NixOS, проверял лично :)
 
@@ -1279,20 +1265,6 @@ Based on my testing:
 echo 'kernel.yama.ptrace_scope = 0' | sudo tee /etc/sysctl.d/10-ptrace.conf
 sudo sysctl --system
 ```
-
-**Обновление с 44:**
-
-```bash
-sudo dnf upgrade --refresh
-# Проверьте, что у всех ваших COPR уже есть сборки под fedora-45
-dnf copr list
-# Если у какого-то COPR сборки под F45 ещё нет, отключите его на время:
-# sudo dnf copr disable owner/project
-sudo dnf system-upgrade download --releasever=45
-sudo dnf offline reboot
-```
-
-После апгрейда ничего из гайда переделывать не нужно. Параметры ядра, sysctl, udev-правила и конфиг scx переезжают как есть.
 
 -----
 
@@ -2058,10 +2030,10 @@ sudo systemctl enable --now lactd
 
 | GPU | Ветка драйвера | Пакет |
 |---|---|---|
-| RTX 20/30/40/50, GTX 16 (Turing+) | 595+ (по умолчанию на F44/F45, открытые модули ядра) | `akmod-nvidia` |
+| RTX 20/30/40/50, GTX 16 (Turing+) | 595+ (по умолчанию на F45, открытые модули ядра) | `akmod-nvidia` |
 | GTX 750/900/10 (Maxwell, Pascal), Titan V | 580xx legacy | `akmod-nvidia-580xx` |
 
-NVIDIA 590+ убрала поддержку Maxwell, Pascal и Volta. Эти карты теперь получают только квартальные обновления безопасности в legacy-ветке 580. Если после апгрейда на Fedora 44 драйвер на GTX 10 перестал грузиться, причина в этом.
+NVIDIA 590+ убрала поддержку Maxwell, Pascal и Volta. Эти карты теперь получают только квартальные обновления безопасности в legacy-ветке 580. Если после апгрейда на Fedora 45 драйвер на GTX 10 перестал грузиться, причина в этом.
 
 ### Установка (RPM Fusion)
 
@@ -2193,7 +2165,7 @@ options nvidia NVreg_EnableStreamMemOPs=1
 
 ### GNOME Wayland
 
-Fedora 44 (GNOME 50) и 45 (GNOME 51): VRR стабилен. Включается в **Настройки > Дисплеи > Variable Refresh Rate**. Старая команда gsettings больше не нужна и при этом **перезаписывает** другие экспериментальные функции (например, дробное масштабирование), так что лучше её не использовать.
+45 (GNOME 51): VRR стабилен. Включается в **Настройки > Дисплеи > Variable Refresh Rate**. Старая команда gsettings больше не нужна и при этом **перезаписывает** другие экспериментальные функции (например, дробное масштабирование), так что лучше её не использовать.
 
 ```bash
 gsettings set org.gnome.desktop.interface enable-animations false
